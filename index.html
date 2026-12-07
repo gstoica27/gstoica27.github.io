@@ -29,6 +29,43 @@
 <link rel="shortcut icon" href="/assets/img/favicon.ico">
 <link rel="stylesheet" href="/assets/css/main.css">
 
+<!-- Papers on the home page: one box per paper. The rules stand on their own (they do not use the theme's .publications or
+     Bootstrap's .btn), and the colors are the theme's variables, so dark mode follows. -->
+<style>
+.home-pubs { margin-top: 2rem; }
+.home-pubs h2 { margin-bottom: 0.75rem; }
+.home-pubs .pub-note { font-size: 0.875rem; margin: 0 0 1rem; opacity: 0.8; }
+.home-pubs ol.pub-list { list-style: none; margin: 0; padding: 0; }
+.home-pubs li.pub { display: flex; gap: 1rem; align-items: flex-start; border: 1px solid rgba(128, 128, 128, 0.35); border-radius: 8px; padding: 0.85rem 1.1rem 0.75rem; margin-bottom: 0.85rem; }
+.home-pubs li.pub:hover { border-color: var(--global-theme-color); }
+/* the picture: every paper has a box of the same size, and its figure is fitted inside without cropping */
+.home-pubs li.pub, .home-pubs .pub-thumb { box-sizing: border-box; }
+.home-pubs .pub-thumb { flex: 0 0 230px; height: 130px; display: flex; align-items: center; justify-content: center; background: #ffffff; border: 1px solid rgba(128, 128, 128, 0.25); border-radius: 6px; padding: 5px; overflow: hidden; }
+.home-pubs .pub-thumb img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; }
+.home-pubs .pub-thumb-text { font-size: 1.15rem; font-weight: 500; color: #0076df; text-align: center; }      /* a paper without a figure shows its short name */
+.home-pubs .pub-body { flex: 1 1 auto; min-width: 0; }
+.home-pubs .pub-title { font-weight: 500; font-size: 1.05rem; line-height: 1.35; }
+.home-pubs .pub-authors { margin-top: 0.2rem; font-size: 0.95rem; line-height: 1.45; }
+.home-pubs .pub-authors .me { font-weight: 500; border-bottom: 1px solid; }
+.home-pubs .pub-authors .pub-more { white-space: nowrap; opacity: 0.8; }      /* authors left out of a long list */
+.home-pubs .pub-venue { margin-top: 0.2rem; font-size: 0.95rem; }
+.home-pubs .pub-venue b { font-weight: 500; color: var(--global-theme-color); }
+.home-pubs .pub-links { margin-top: 0.5rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.home-pubs .pub-links a { display: inline-block; font-size: 0.8rem; line-height: 1; padding: 0.35rem 0.7rem; border: 1px solid var(--global-text-color); border-radius: 4px; color: var(--global-text-color); text-decoration: none; }
+.home-pubs .pub-links a:hover { color: var(--global-theme-color); border-color: var(--global-theme-color); }
+@media (max-width: 575px) {
+  .home-pubs li.pub { display: block; padding: 0.8rem 0.9rem 0.7rem; }
+  .home-pubs .pub-thumb { width: 100%; height: 150px; margin: 0 0 0.7rem; }
+}
+/* On this page the footer stands at the end of the page. As a bar fixed to the window's bottom it lay over the last lines of the page. */
+/* News: the space between items is the two 0.2rem values (the theme's own value is 0.6rem). */
+.news table.table { margin-bottom: 0; }
+.news table.table-sm th, .news table.table-sm td { padding-top: 0.2rem; padding-bottom: 0.2rem; }
+.news table.table-sm th { white-space: nowrap; }
+body { padding-bottom: 0; }
+footer.fixed-bottom { position: static; margin-top: 2.5rem; }
+</style>
+
 <link rel="canonical" href="/">
 
 <!-- Theming-->
@@ -68,64 +105,22 @@
           <!-- About -->
           <li class="nav-item ">
             <a class="nav-link" href="/">
-              about
+              About
               
             </a>
           </li>
-          
-          <!-- Other pages -->
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
           <li class="nav-item ">
               <a class="nav-link" href="/assets/pdf/resume.pdf">
-                cv
+                CV
                 
               </a>
           </li>
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          
-          <li class="nav-item ">
-              <a class="nav-link" href="/publications/">
-                publications
-                
-              </a>
-          </li>
-          
-          
-          
           <li class="nav-item ">
               <a class="nav-link" href="/teaching/">
-                teaching
+                Teaching
                 
               </a>
           </li>
-          
-          
-          
         </ul>
       </div>
     </div>
@@ -162,23 +157,18 @@
     
 
     <div class="clearfix">
-        <p>I'm a Machine Learning PhD Candidate from the <a href="https://ic.gatech.edu/">School of Interactive Computing</a> at <a href="https://www.gatech.edu/">Georgia Institute of Technology</a>, and am co-advised by Professors <a href="https://www.cc.gatech.edu/~judy/">Judy Hoffman</a> and <a href="https://ranjaykrishna.com">Ranjay Krishna</a>. 
-          Since September 2024, I've been visiting the <a href="https://raivn.cs.washington.edu">RAIVN Lab</a> at the <a href="https://www.washington.edu">University of Washington</a>. 
+        <p>
+          I'm a final year Machine Learning PhD candidate co-advised by Professors <a href="https://www.cc.gatech.edu/~judy/">Judy Hoffman</a>, <a href="https://ranjaykrishna.com">Ranjay Krishna</a> and <a href="https://homes.cs.washington.edu/~ali/">Ali Farhadi</a>.
+          <!-- I'm a Machine Learning PhD Candidate from the <a href="https://ic.gatech.edu/">School of Interactive Computing</a> at <a href="https://www.gatech.edu/">Georgia Institute of Technology</a>, and am co-advised by Professors <a href="https://www.cc.gatech.edu/~judy/">Judy Hoffman</a> and <a href="https://ranjaykrishna.com">Ranjay Krishna</a>.  -->
+          I am a student in the <a href="https://ic.gatech.edu/">School of Interactive Computing</a> at <a href="https://www.gatech.edu/">Georgia Tech</a>, and have been visiting the <a href="https://raivn.cs.washington.edu">RAIVN Lab</a> at the <a href="https://www.washington.edu">University of Washington</a> since September 2024. 
           I'm also actively involved with research at <a href="https://allenai.org">Ai2</a>. 
-          I'm grateful to be supported by an NSF Graduate Research Fellowship and a Google PhD Fellowship.
+          I'm grateful to be supported by a Google PhD Fellowship and an NSF Graduate Research Fellowship.
           </p>
 
 <p>I am broadly interested in efficient model development. 
   My current research focuses on large-scale training efficiency, from both the data and objective perspectives. 
-  My past work includes improving training for generative models, gradient-free post-training adaptation to new tasks via model merging, designing reliable datasets for training and evaluation, and efficient architecture development for downstream tasks.
-   <!-- efficient post-training adaptation to new tasks via model merging, designing reliable datasets for training and evaluation, and efficient architecture development for downstream tasks. -->
-  <!-- My current project areas include diffusion, vision-language modeling and multi-task model merging.  -->
-  <!-- My past projects include multi-task model-merging, architecture development for transformer models, relation extraction and link prediction. -->
-  <!-- My past projects include, architecture development for transformer models, relation extraction and link prediction. -->
-  <!-- I am broadly interested in computer vision and natural language processing, with a focus on representation learning and understanding.  -->
-  <!-- I am particularly interested in topics involving large-scale models, multitask & continual learning, multimodality, transfer learning, efficiency, and architecture development. -->
-  <!-- I am broadly interested in multi-task learning and continual learning with a focus in efficiency and architecture development. -->
-  <!-- Ultimately, I hope to create general methods capable of solving diverse problems by combining knowledge of existing methods with <em>minimal training</em>.  -->
+  My past work includes improving training efficiency for vision models, adapting models to new tasks via model merging, designing reliable datasets for training and evaluation, and efficient architecture development for downstream tasks.
+</p>
 
 <p>Previously, I was a Research Assistant in the <a href="https://www.ml.cmu.edu/">Machine Learning Department</a> at
     <a href="https://www.cmu.edu/">Carnegie Mellon University</a> advised by Professor
@@ -189,108 +179,188 @@
 
     
       <div class="news">
-  <h2>News</h2>
-  
-    <div class="table-responsive">
-      <table class="table table-sm table-borderless">
-        
-        <tr>
-          <th scope="row">Oct, 2025</th>
-          <td>
-            Very honored to have received the 2025 Google PhD Fellowship
-          </td>
-        </tr>
+        <h2>News</h2>
+        <div class="table-responsive">
+          <table class="table table-sm table-borderless">
+            <tr><th scope="row">Dec, 2026</th><td>Predicting Final Model Behavior with Function Coordinates is Feasible released on arXiv</td></tr>
+            <tr><th scope="row">Jun, 2026</th><td>Posterior Augmented Flow Matching accepted to ECCV 2026</td></tr>
+            <tr><th scope="row">Oct, 2025</th><td>Honored to have received the 2025 Google PhD Fellowship</td></tr>
+            <tr><th scope="row">Jun, 2025</th><td>Contrastive Flow Matching accepted to ICCV 2025</td></tr>
+            <tr><th scope="row">Jan, 2025</th><td>Model merging with SVD to tie the Knots accepted to ICLR 2025</td></tr>
+            <!-- <tr><th scope="row">Sept, 2024</th><td>Joined the RAIVN Lab at UW</td></tr> -->
+            <!-- <tr><th scope="row">Jan, 2024</th><td>ZipIt! Merging Models from Different Tasks without Training was accepted to ICLR 2024</td></tr> -->
+            <!-- Older items, not shown. To show one, move its line above this comment.
+            <tr><th scope="row">May 4, 2023</th><td>Our V1 of ZipIt! Merging Models from Different Tasks without Training was released on arXiv</td></tr>
+            <tr><th scope="row">March 30, 2023</th><td>I was very fortunate to be awarded the NSF Graduate Research Fellowship</td></tr>
+            <tr><th scope="row">December 9, 2022</th><td>Bi-Directional Self-Attention for Vision Transformers won the best paper award at the NeurIPS 2022 VTTA Workshop</td></tr>
+            <tr><th scope="row">Dec 2, 2020</th><td>Our new relation extraction dataset Re-TACRED was accepted to AAAI 2021</td></tr>
+            <tr><th scope="row">Oct 30, 2020</th><td>Our new relation extraction dataset Re-TACRED was accepted at the NeurIPS 2020 KR2ML Worshop</td></tr>
+            <tr><th scope="row">Oct 30, 2020</th><td>Our work on cyclically combining Knowledge Graphs and Relation Extraction was accepted at the NeurIPS 2020 KR2ML Workshop.</td></tr>
+            <tr><th scope="row">Dec 10, 2019</th><td>Our work on Knowledge Graph Link Prediction was accepted to AAAI 2020</td></tr>
+            -->
+          </table>
+        </div>
+      </div>
 
-        <tr>
-          <th scope="row">June, 2025</th>
-          <td>
-            Contrastive Flow Matching accepted to ICCV 2025
-          </td>
-        </tr>
+    
 
-        <tr>
-          <th scope="row">Jan, 2025</th>
-          <td>
-            Model merging with SVD to tie the Knots accepted to ICLR 2025
-          </td>
-        </tr>
+    
 
-        <tr>
-          <th scope="row">Sept, 2024</th>
-          <td>
-            Joined the RAIVN Lab at UW
-          </td>
-        </tr>
-
-        <tr>
-          <th scope="row">Jan, 2024</th>
-          <td>
-            ZipIt! Merging Models from Different Tasks without Training was accepted to ICLR 2024
-          </td>
-        </tr>
-
-        <!-- <tr>
-          <th scope="row">May 4, 2023</th>
-          <td>
-            Our V1 of ZipIt! Merging Models from Different Tasks without Training was released on arXiv
-          </td>
-        </tr> -->
-        
-        <!-- <tr>
-          <th scope="row">March 30, 2023</th>
-          <td>
-            I was very fortunate to be awarded the NSF Graduate Research Fellowship
-          </td>
-        </tr> -->
-        
-        <!-- <tr>
-          <th scope="row">December 9, 2022</th>
-          <td>
-              Bi-Directional Self-Attention for Vision Transformers won the best paper award at the NeurIPS 2022 VTTA Workshop
-          </td>
-        </tr> -->
-       
-        <!-- <tr>
-          <th scope="row">Dec 2, 2020</th>
-          <td>
-              Our new relation extraction dataset Re-TACRED was accepted to AAAI 2021
-          </td>
-        </tr> -->
-
-        <!-- <tr>
-          <th scope="row">Oct 30, 2020</th>
-          <td>
-            Our new relation extraction dataset Re-TACRED was accepted at the NeurIPS 2020 KR2ML Worshop
-          </td>
-        </tr>
-      
-        <tr>
-          <th scope="row">Oct 30, 2020</th>
-          <td>
-              Our work on cyclically combining Knowledge Graphs and Relation Extraction was accepted at the NeurIPS 2020 KR2ML Workshop.
-          </td>
-        </tr>
-      
-       <tr>
-         <th scope="row">Dec 10, 2019</th>
-         <td>
-             Our work on Knowledge Graph Link Prediction was accepted to AAAI 2020
-         </td>
-       </tr> -->
-      
-      </table>
+    
+    <!-- Papers, newest first, one box each. To add a paper, copy one <li class="pub"> block and change its lines.
+         The pictures are in /assets/img/papers/. A new paper's picture goes there too, with this as the first line inside its <li class="pub">:
+           <div class="pub-thumb"><img src="/assets/img/papers/NAME.png" alt="what it shows"></div>
+         Any shape works: the figure is fitted into the box without cropping.
+         The first paper has no arXiv button yet: add it to its pub-links once the address exists. Its project page is in /project_pages/function-coordinates/. -->
+    <div class="home-pubs" id="projects">
+      <h2>Projects</h2>
+      <p class="pub-note">* indicates equal contribution.</p>
+      <ol class="pub-list">
+      <li class="pub">
+        <div class="pub-thumb"><img src="/assets/img/papers/function-coordinates.png" alt="Mean KL divergence to the final checkpoint through training, for the run's own checkpoint and for the forecast" width="480" height="300"></div>
+        <div class="pub-body">
+          <div class="pub-title">Predicting Final Model Behavior with Function Coordinates is Feasible</div>
+          <div class="pub-authors"><span class="me">George Stoica</span>, Yashas Samaga, Ali Farhadi, Ranjay Krishna, Judy Hoffman</div>
+          <div class="pub-venue"><b>arXiv</b> 2026</div>
+          <div class="pub-links">
+          <a href="/project_pages/function-coordinates/" target="_blank" rel="noopener">Project page</a>
+          <a href="https://github.com/gstoica27/PredictingModelBehavior" target="_blank" rel="noopener">Code</a>
+          </div>
+        </div>
+      </li>
+      <li class="pub">
+        <div class="pub-thumb"><img src="/assets/img/papers/pafm.png" alt="Sparse flows, and supervision over all plausible trajectories" width="520" height="212"></div>
+        <div class="pub-body">
+          <div class="pub-title">Posterior Augmented Flow Matching</div>
+          <div class="pub-authors"><span class="me">George Stoica</span>, Sayak Paul, Matthew Wallingford, Vivek Ramanujan, Abhay Nori, Winson Han, Ali Farhadi, Ranjay Krishna, Judy Hoffman</div>
+          <div class="pub-venue"><b>ECCV</b> 2026</div>
+          <div class="pub-links">
+          <a href="https://arxiv.org/abs/2605.00825" target="_blank" rel="noopener">arXiv</a>
+          <a href="https://github.com/gstoica27/PAFM" target="_blank" rel="noopener">Code</a>
+          </div>
+        </div>
+      </li>
+      <li class="pub">
+        <div class="pub-thumb"><img src="/assets/img/papers/resolving-interference.png" alt="Merging accuracy against cross-task interference for ten merging methods, with and without RI" width="302" height="300"></div>
+        <div class="pub-body">
+          <div class="pub-title">Learning Not To Interfere: Adapting Experts For Model Merging</div>
+          <div class="pub-authors">Pratik Ramesh, <span class="me">George Stoica</span>, Arun Iyer, Leshem Choshen, Judy Hoffman</div>
+          <div class="pub-venue"><b>arXiv</b> 2026</div>
+          <div class="pub-links">
+          <a href="https://arxiv.org/abs/2603.13467" target="_blank" rel="noopener">arXiv</a>
+          <a href="https://github.com/pramesh39/resolving_interference" target="_blank" rel="noopener">Code</a>
+          </div>
+        </div>
+      </li>
+      <li class="pub">
+        <div class="pub-thumb"><img src="/assets/img/papers/molmo2.jpg" alt="Molmo2 pointing at bison in a video to count them, and tracking dancers" width="520" height="249"></div>
+        <div class="pub-body">
+          <div class="pub-title">Molmo2: Open Weights and Data for Vision-Language Models with Video Understanding and Grounding</div>
+          <div class="pub-authors">Christopher Clark*, Jieyu Zhang*, Zixian Ma*, Jae Sung Park*, <span class="pub-more">… more authors …</span>, <span class="me">George Stoica</span>, Winson Han, Ali Farhadi, Ranjay Krishna</div>
+          <div class="pub-venue"><b>CVPR</b> 2026 (Oral)</div>
+          <div class="pub-links">
+          <a href="https://arxiv.org/abs/2601.10611" target="_blank" rel="noopener">arXiv</a>
+          <a href="https://openaccess.thecvf.com/content/CVPR2026/html/Clark_Molmo2_Open_Weights_and_Data_for_Vision-Language_Models_with_Video_CVPR_2026_paper.html" target="_blank" rel="noopener">Paper</a>
+          <a href="https://github.com/allenai/molmo2" target="_blank" rel="noopener">Code</a>
+          </div>
+        </div>
+      </li>
+      <li class="pub">
+        <div class="pub-thumb"><img src="/assets/img/papers/cfm.png" alt="Trajectories under flow matching and under contrastive flow matching" width="299" height="300"></div>
+        <div class="pub-body">
+          <div class="pub-title">Contrastive Flow Matching</div>
+          <div class="pub-authors"><span class="me">George Stoica</span>, Vivek Ramanujan*, Xiang Fan*, Ali Farhadi, Ranjay Krishna, Judy Hoffman</div>
+          <div class="pub-venue"><b>ICCV</b> 2025</div>
+          <div class="pub-links">
+          <a href="https://arxiv.org/abs/2506.05350" target="_blank" rel="noopener">arXiv</a>
+          <a href="https://openaccess.thecvf.com/content/ICCV2025/html/Stoica_Contrastive_Flow_Matching_ICCV_2025_paper.html" target="_blank" rel="noopener">Paper</a>
+          <a href="https://github.com/gstoica27/DeltaFM" target="_blank" rel="noopener">Code</a>
+          </div>
+        </div>
+      </li>
+      <li class="pub">
+        <div class="pub-thumb"><img src="/assets/img/papers/knots.png" alt="The KnOTS alignment and merge procedure" width="520" height="183"></div>
+        <div class="pub-body">
+          <div class="pub-title">Model merging with SVD to tie the Knots</div>
+          <div class="pub-authors"><span class="me">George Stoica</span>*, Pratik Ramesh*, Boglarka Ecsedi, Leshem Choshen, Judy Hoffman</div>
+          <div class="pub-venue"><b>ICLR</b> 2025</div>
+          <div class="pub-links">
+          <a href="https://arxiv.org/abs/2410.19735" target="_blank" rel="noopener">arXiv</a>
+          <a href="https://openreview.net/forum?id=67X93aZHII" target="_blank" rel="noopener">OpenReview</a>
+          <a href="https://github.com/gstoica27/KnOTS" target="_blank" rel="noopener">Code</a>
+          </div>
+        </div>
+      </li>
+      <li class="pub">
+        <div class="pub-thumb"><img src="/assets/img/papers/zipit.png" alt="ZipIt! merging two models trained on different tasks" width="520" height="196"></div>
+        <div class="pub-body">
+          <div class="pub-title">ZipIt! Merging Models from Different Tasks without Training</div>
+          <div class="pub-authors"><span class="me">George Stoica</span>*, Daniel Bolya*, Jakob Bjorner, Pratik Ramesh, Taylor Hearn, Judy Hoffman</div>
+          <div class="pub-venue"><b>ICLR</b> 2024</div>
+          <div class="pub-links">
+          <a href="https://arxiv.org/abs/2305.03053" target="_blank" rel="noopener">arXiv</a>
+          <a href="https://proceedings.iclr.cc/paper_files/paper/2024/hash/7dbb5bfab324e3b86af9bd0df15498dd-Abstract-Conference.html" target="_blank" rel="noopener">Paper</a>
+          <a href="https://github.com/gstoica27/ZipIt" target="_blank" rel="noopener">Code</a>
+          </div>
+        </div>
+      </li>
+      <li class="pub">
+        <div class="pub-thumb"><img src="/assets/img/papers/bisa.png" alt="Self-attention, inverse self-attention and BiSA" width="520" height="193"></div>
+        <div class="pub-body">
+          <div class="pub-title">Bi-Directional Self-Attention for Vision Transformers</div>
+          <div class="pub-authors"><span class="me">George Stoica</span>, Taylor Hearn, Bhavika Devnani, Judy Hoffman</div>
+          <div class="pub-venue"><b>NeurIPS Vision Transformers Theory and Applications Workshop</b> 2022 (Best Paper Award)</div>
+          <div class="pub-links">
+          <a href="/assets/pdf/BiSA_VTTA_Submission.pdf" target="_blank" rel="noopener">PDF</a>
+          </div>
+        </div>
+      </li>
+      <li class="pub">
+        <div class="pub-thumb pub-thumb-text">Re-TACRED</div>
+        <div class="pub-body">
+          <div class="pub-title">Re-TACRED: Addressing Shortcomings of the TACRED Dataset</div>
+          <div class="pub-authors"><span class="me">George Stoica</span>, Emmanouil Antonios Platanios, Barnabás Póczos</div>
+          <div class="pub-venue"><b>AAAI</b> 2021</div>
+          <div class="pub-links">
+          <a href="https://arxiv.org/abs/2104.08398" target="_blank" rel="noopener">arXiv</a>
+          <a href="https://ojs.aaai.org/index.php/AAAI/article/view/17631" target="_blank" rel="noopener">Paper</a>
+          <a href="https://github.com/gstoica27/Re-TACRED" target="_blank" rel="noopener">Code and data</a>
+          <a href="/assets/pdf/Re-TACRED_Poster.pdf" target="_blank" rel="noopener">Poster</a>
+          </div>
+        </div>
+      </li>
+      <li class="pub">
+        <div class="pub-thumb"><img src="/assets/img/papers/jrrelp.png" alt="Relation extraction, knowledge graph link prediction and relation extraction verification" width="520" height="264"></div>
+        <div class="pub-body">
+          <div class="pub-title">Improving Relation Extraction by Leveraging Knowledge Graph Link Prediction</div>
+          <div class="pub-authors"><span class="me">George Stoica</span>, Emmanouil Antonios Platanios, Barnabás Póczos</div>
+          <div class="pub-venue"><b>arXiv</b> 2020</div>
+          <div class="pub-links">
+          <a href="https://arxiv.org/abs/2012.04812" target="_blank" rel="noopener">arXiv</a>
+          <a href="https://github.com/gstoica27/JRRELP" target="_blank" rel="noopener">Code</a>
+          </div>
+        </div>
+      </li>
+      <li class="pub">
+        <div class="pub-thumb"><img src="/assets/img/papers/coper.png" alt="The proposed approach, with a parameter generator" width="520" height="257"></div>
+        <div class="pub-body">
+          <div class="pub-title">Contextual Parameter Generation for Knowledge Graph Link Prediction</div>
+          <div class="pub-authors"><span class="me">George Stoica</span>*, Otilia Stretcu*, Emmanouil Antonios Platanios*, Tom Mitchell, Barnabás Póczos</div>
+          <div class="pub-venue"><b>AAAI</b> 2020</div>
+          <div class="pub-links">
+          <a href="https://ojs.aaai.org/index.php/AAAI/article/view/5693" target="_blank" rel="noopener">Paper</a>
+          <a href="/assets/pdf/AAAI_CoPER.pdf" target="_blank" rel="noopener">PDF</a>
+          <a href="https://github.com/otiliastr/coper" target="_blank" rel="noopener">Code</a>
+          <a href="https://otiliastr.github.io/assets/pdf/coper-aaai/coper-aaai-poster.pdf" target="_blank" rel="noopener">Poster</a>
+          </div>
+        </div>
+      </li>
+      </ol>
     </div>
-  
-</div>
 
-    
-
-    
-
-    
     <div class="social">
       <span class="contact-icon text-center">
-  <a href="mailto:%67%69%73@%63%73.%63%6D%75.%65%64%75"><i class="fas fa-envelope"></i></a>
+  <a href="mailto:%67%73%74%6F%69%63%61%33@%67%61%74%65%63%68.%65%64%75"><i class="fas fa-envelope"></i></a>
   
   <a href="https://scholar.google.com/citations?user=GN_9dYIAAAAJ&hl" target="_blank" title="Google Scholar"><i class="ai ai-google-scholar"></i></a>
   
